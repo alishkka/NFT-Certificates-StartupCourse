@@ -5,7 +5,7 @@ type Props = {
   certificateNumber: string;
   issueDate: string;
   program: string;
-  /** Verification QR code (data URL); only for certificates that exist. */
+  /** Verification QR code (data URL). */
   qr?: string;
   /** Watermark for form previews that are not issued certificates. */
   sample?: boolean;
