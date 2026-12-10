@@ -4,12 +4,12 @@ Open the [public demo](https://nft-certificates-startupcourse.vercel.app/). It i
 
 1. Change the name and course in the form. Observe the preview.
 2. Confirm **DEMO: MINTING DISABLED** is disabled.
-3. Scroll to **Existing certificates** and click **Verify** for certificate #1.
+3. Scroll to **Existing certificates** and click **Verify** for certificate #3.
 4. Wait for a real Devnet lookup and inspect the owner and collection.
 5. Open Solana Explorer. Its network should be **Devnet**.
 
-[Direct verification](https://nft-certificates-startupcourse.vercel.app/?certificate=FxRV2Y2fbJzfeMcQgGHjd8SwLoXX2xfHAvudrqofxufQ)
+[Direct verification](https://nft-certificates-startupcourse.vercel.app/?certificate=28DqKKqaruEjK4e16uthXWqS2uadTkx7t1bQ7hFzrJDX)
 
-[Solana Explorer](https://explorer.solana.com/address/FxRV2Y2fbJzfeMcQgGHjd8SwLoXX2xfHAvudrqofxufQ?cluster=devnet)
+[Solana Explorer](https://explorer.solana.com/address/28DqKKqaruEjK4e16uthXWqS2uadTkx7t1bQ7hFzrJDX?cluster=devnet)
 
-No real funds or wallet signature are required. Demo edits cannot change the existing certificate. RPC outages may temporarily prevent lookup. The example's empty metadata URI and missing wallet image are documented MVP limitations.
+No real funds or wallet signature are required. Demo edits cannot change the existing certificate. RPC outages may temporarily prevent lookup. The example's image is stored on Irys devnet, which keeps files for about 60 days.

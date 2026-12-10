@@ -24,7 +24,7 @@ Development assistance: OpenAI Codex and ChatGPT. Generic UI components and host
 
 **Manual verification.** Reviewers may need to contact the organizer to confirm a document. The verifier reads the asset from Solana Devnet and provides an independent Explorer link.
 
-**Sharing a credential.** A graduate can share the NFT address so a reviewer can inspect the same public record. Connecting a wallet is not required for verification.
+**Sharing a credential.** A graduate can share the verification link or QR code; reviewers can also search by the email or phone number held by the issuer. Connecting a wallet is not required for verification.
 
 The blockchain record alone does not establish a person's identity, course completion or institutional accreditation. Issuer onboarding remains planned work.
 
@@ -38,7 +38,7 @@ The judging deployment is **read-only**. Visitors can edit the preview and verif
 
 1. Open the public demo, then edit the recipient name, date or program.
 2. Check the live certificate preview.
-3. Scroll to **Existing certificates** and click **Verify** on certificate #1.
+3. Scroll to **Existing certificates** and click **Verify** on certificate #3.
 4. Inspect its owner and collection, then open Solana Explorer.
 
 Only a confirmed existing asset appears in the demo. Form edits do not create certificates.
@@ -137,13 +137,13 @@ The original `npm run build` targets the earlier Cloudflare/Vinext setup. Use th
 | Field | Value |
 | --- | --- |
 | Network | Solana Devnet |
-| Asset | `FxRV2Y2fbJzfeMcQgGHjd8SwLoXX2xfHAvudrqofxufQ` |
+| Asset | `28DqKKqaruEjK4e16uthXWqS2uadTkx7t1bQ7hFzrJDX` |
 | Collection | `2utt1vHx3KHL2b45Rswt563ZriTM9aYD4QQihHPQR6Yy` |
-| Owner | `Gjr5p3HUvj2T3kHoTPNdgafvkEdjwBRL8CLFHkLTCXBV` |
-| Explorer name | KBTU Certificate #1 |
-| Issued | 26 September 2026 |
+| Owner | `F7NoCwQdcK5qT1buL4VWYXk58qs4T34WTvRee9TLkWu7` |
+| Explorer name | KBTU Certificate #3 |
+| Issued | 10 December 2026 |
 
-Inspected on Devnet on 2 October 2026. This legacy asset has no usable metadata URI, so a wallet may not display its image. Devnet can reset.
+Inspected on Devnet on 10 December 2026. Metadata and image are stored on Irys devnet, which keeps files for about 60 days. Devnet can reset.
 
 ## Roadmap
 

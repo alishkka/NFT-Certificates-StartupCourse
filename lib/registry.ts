@@ -1,13 +1,11 @@
 import { sha256 } from "@noble/hashes/sha2.js";
 
-// Lookup in the issuer's registry by email, full name or phone number.
-// Emails, names and phones are never written on-chain; the registry only maps them to an NFT address.
+// Lookup in the issuer's registry by email or phone number.
+// Emails and phones are never written on-chain; the registry only maps them to an NFT address.
 
 export type RegistryEntry = {
   asset: string;
   recipientName: string;
-  /** Other spellings of the same name (e.g. Cyrillic). */
-  nameAliases?: string[];
   phone?: string;
   email?: string;
   /** SHA-256 of the lowercased email, so a real address is not published in the code. */
@@ -17,9 +15,6 @@ export type RegistryEntry = {
 export const hashEmail = (email: string) =>
   Array.from(sha256(new TextEncoder().encode(email.trim().toLowerCase())), (b) => b.toString(16).padStart(2, "0")).join("");
 
-const nameTokens = (value: string) =>
-  value.toLowerCase().replace(/ё/g, "е").split(/[^\p{L}]+/u).filter(Boolean);
-
 /** Digits only; the local "8 7xx…" form is treated as "+7 7xx…". Returns "" if not a phone. */
 export function normalizePhone(value: string): string {
   if (!/^\+?[\d\s()-]+$/.test(value.trim())) return "";
@@ -28,10 +23,7 @@ export function normalizePhone(value: string): string {
   return digits.length === 11 && digits.startsWith("8") ? `7${digits.slice(1)}` : digits;
 }
 
-/**
- * Exact matching only: a full email, a full phone number, or at least two whole words of the name
- * (any order). Partial queries return nothing so the registry cannot be browsed.
- */
+/** Exact matching only (full email or full phone), so the registry cannot be browsed. */
 export function searchRegistry<T extends RegistryEntry>(entries: T[], query: string): T[] {
   const email = query.trim().toLowerCase();
   if (email.includes("@")) {
@@ -40,16 +32,7 @@ export function searchRegistry<T extends RegistryEntry>(entries: T[], query: str
   }
 
   const phone = normalizePhone(query);
-  if (phone) return entries.filter((e) => e.phone && normalizePhone(e.phone) === phone);
-
-  const wanted = nameTokens(query);
-  if (wanted.length < 2) return [];
-  return entries.filter((e) =>
-    [e.recipientName, ...(e.nameAliases ?? [])].some((name) => {
-      const have = nameTokens(name);
-      return wanted.every((token) => have.includes(token));
-    }),
-  );
+  return phone ? entries.filter((e) => e.phone && normalizePhone(e.phone) === phone) : [];
 }
 
 export type SortKey = "newest" | "oldest" | "name" | "number";
