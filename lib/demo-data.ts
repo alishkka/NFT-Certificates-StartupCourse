@@ -5,6 +5,9 @@ export const DEMO_CERTIFICATES = [{
   collection: DEMO_COLLECTION,
   recipient: "Gjr5p3HUvj2T3kHoTPNdgafvkEdjwBRL8CLFHkLTCXBV",
   recipientName: "Alinur Anatolyev",
+  nameAliases: ["Алинур Анатольев"],
+  // Fictitious test number for the demo. Real phone numbers must never be committed here.
+  phone: "+7 700 000 00 00",
   certificateNumber: "1",
   program: "Технологическое предпринимательство и стартапы",
   issueDate: "2026-09-26",

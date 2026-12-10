@@ -74,19 +74,12 @@ input:focus{border-color:var(--plum);box-shadow:0 0 0 3px rgba(57,43,116,.1)}inp
 .preview-number{left:10.3%;top:21.5%;width:16%;height:10%;padding:1.4% 1.1%;display:grid;align-content:center;gap:.5%;font-family:Georgia,serif;color:#111;font-size:1.75cqw;white-space:nowrap}.preview-number span{display:block}
 .certificate-preview h3{left:24%;top:28.2%;width:59%;height:8.5%;display:flex;align-items:center;justify-content:center;color:#050505;font-family:Georgia,serif;font-size:4.3cqw;font-weight:500;line-height:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .certificate-preview p{left:11.2%;top:38%;width:77.5%;height:9%;display:flex;align-items:center;justify-content:center;padding:0 2%;color:#ff5c57;font-size:1.7cqw;line-height:1.2;text-align:center}
-/* Public demo certificate */
-.english-certificate{background:#fff;color:var(--plum);text-align:center;aspect-ratio:1.414;overflow:hidden}
-.english-certificate::before{content:"";position:absolute;inset:4%;border:1px solid var(--line-strong);border-radius:2px;pointer-events:none}
-.english-certificate::after{content:"";position:absolute;top:25%;left:50%;width:7%;height:2px;margin-left:-3.5%;background:var(--teal)}
-.en-cert-brand{position:absolute;top:10%;width:100%;font:600 1.7cqw Inter,Arial,sans-serif;letter-spacing:.22em;color:var(--muted)}
-.en-cert-title{position:absolute;top:14.5%;width:100%;font:600 5.2cqw Georgia,serif;color:var(--plum);letter-spacing:.02em}
-.en-cert-subtitle{position:absolute;top:29%;width:100%;font-size:1.5cqw;letter-spacing:.3em;color:var(--muted)}
-.en-cert-presented{position:absolute;top:40%;width:100%;font-size:1.9cqw;color:var(--muted)}
-.english-certificate h3{top:46%;left:10%;width:80%;height:10%;font-size:4.2cqw;background:transparent;color:var(--ink)}
-.english-certificate p{top:60%;left:10%;width:80%;height:auto;display:block;font-size:1.9cqw;color:var(--muted);line-height:1.6;background:transparent}
-.english-certificate p strong{color:var(--plum)}
-.en-cert-footer{position:absolute;top:81%;left:12%;width:76%;display:flex;justify-content:space-between;font-size:1.6cqw;color:var(--ink);border-top:1px solid var(--line);padding-top:2%}
-.en-cert-demo{position:absolute;top:91.5%;width:100%;font-size:1.2cqw;color:#a39eb5;letter-spacing:.14em}
+.sample-mark{position:absolute;z-index:3;left:50%;top:60%;transform:translate(-50%,-50%) rotate(-18deg);white-space:nowrap;pointer-events:none;font-size:5cqw;font-weight:700;letter-spacing:.08em;color:rgba(57,43,116,.2);border:.4cqw solid rgba(57,43,116,.2);border-radius:1cqw;padding:1cqw 2.5cqw}
+
+.certificate-preview>img.certificate-qr{inset:auto;left:75%;top:63%;width:10%;height:auto;aspect-ratio:1;z-index:2;image-rendering:pixelated}
+.certificate-result{margin-top:16px;padding:16px}.certificate-result .certificate-preview{margin-top:0}.certificate-image{display:block;width:100%;border-radius:10px;border:1px solid var(--line)}
+.certificate-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:13px;color:var(--muted)}.certificate-actions .share-link{margin:0}
+.search-hint{margin:10px 0 0;font-size:13px;color:var(--muted)}.matches{margin-top:16px}
 
 /* ───────── Records ───────── */
 .records-section{margin-top:48px}
