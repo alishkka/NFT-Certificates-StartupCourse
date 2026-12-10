@@ -115,6 +115,11 @@ input:focus{border-color:var(--plum);box-shadow:0 0 0 3px rgba(57,43,116,.1)}inp
 .explorer-link{display:inline-flex;align-items:center;gap:7px;margin-top:22px;font-size:13px}
 .share-link{display:inline-flex;align-items:center;gap:7px;margin:22px 0 0 14px;border:1px solid var(--line-strong);background:#fff;color:var(--plum);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;transition:background .15s}.share-link:hover{background:var(--soft)}
 
+.sort-select{margin-left:auto;border:1px solid var(--line-strong);border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-size:13px;padding:6px 10px}.section-heading{gap:10px}
+.result-summary{margin:-12px 0 18px;color:var(--muted);font-size:14px}
+.tech-details{margin-bottom:4px}.tech-details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600}.tech-details[open] summary{margin-bottom:16px}
+.tech-details+.share-link{display:flex;width:max-content;margin:16px 0 0}
+
 /* ───────── Responsive ───────── */
 @media(max-width:900px){
   .topbar{padding:0 20px}.network-pill{display:none}
