@@ -1,3 +1,5 @@
+import { sha256 } from "@noble/hashes/sha2.js";
+
 // Lookup in the issuer's registry by email, full name or phone number.
 // Emails, names and phones are never written on-chain; the registry only maps them to an NFT address.
 
@@ -8,7 +10,12 @@ export type RegistryEntry = {
   nameAliases?: string[];
   phone?: string;
   email?: string;
+  /** SHA-256 of the lowercased email, so a real address is not published in the code. */
+  emailHash?: string;
 };
+
+export const hashEmail = (email: string) =>
+  Array.from(sha256(new TextEncoder().encode(email.trim().toLowerCase())), (b) => b.toString(16).padStart(2, "0")).join("");
 
 const nameTokens = (value: string) =>
   value.toLowerCase().replace(/ё/g, "е").split(/[^\p{L}]+/u).filter(Boolean);
@@ -27,7 +34,10 @@ export function normalizePhone(value: string): string {
  */
 export function searchRegistry<T extends RegistryEntry>(entries: T[], query: string): T[] {
   const email = query.trim().toLowerCase();
-  if (email.includes("@")) return entries.filter((e) => e.email?.trim().toLowerCase() === email);
+  if (email.includes("@")) {
+    const hash = hashEmail(email);
+    return entries.filter((e) => e.email?.trim().toLowerCase() === email || e.emailHash === hash);
+  }
 
   const phone = normalizePhone(query);
   if (phone) return entries.filter((e) => e.phone && normalizePhone(e.phone) === phone);

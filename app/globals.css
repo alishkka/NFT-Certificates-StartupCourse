@@ -120,6 +120,8 @@ input:focus{border-color:var(--plum);box-shadow:0 0 0 3px rgba(57,43,116,.1)}inp
 .tech-details{margin-bottom:4px}.tech-details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600}.tech-details[open] summary{margin-bottom:16px}
 .tech-details+.share-link{display:flex;width:max-content;margin:16px 0 0}
 
+.form-panel .secondary-button{justify-content:center;font-size:13px;padding:10px 16px}
+
 /* ───────── Responsive ───────── */
 @media(max-width:900px){
   .topbar{padding:0 20px}.network-pill{display:none}

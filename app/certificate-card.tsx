@@ -24,7 +24,8 @@ export default function CertificateCard({ recipientName, certificateNumber, issu
         <span>№{certificateNumber || "—"}</span>
         <span>от {formatDate(issueDate)}</span>
       </div>
-      <h3>{recipientName || "Recipient name"}</h3>
+      {/* long names shrink so they are never clipped */}
+      <h3 style={recipientName.length > 22 ? { fontSize: `${(4.3 * 22) / recipientName.length}cqw` } : undefined}>{recipientName || "Recipient name"}</h3>
       <p>успешно прошёл(ла) программу инкубации «{program}», включающую следующие темы:</p>
       {qr && <img className="certificate-qr" src={qr} alt="QR code that opens the verification page" />}
       {sample && <div className="sample-mark">ОБРАЗЕЦ · PREVIEW ONLY</div>}
