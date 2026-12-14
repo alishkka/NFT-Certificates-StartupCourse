@@ -54,8 +54,14 @@ export default function Landing({ onEnter }: { onEnter: () => void }) {
             <p className="eyebrow">KBTU Startup Incubator · startup-course.com</p>
             <h1>{t("Certificates that prove themselves", "Сертификаты, которые доказывают себя сами")}</h1>
             <p className="lead">{t("A paper diploma can be lost and a PDF can be edited. An NFT certificate keeps a record on Solana that anyone can check.", "Бумажный диплом можно потерять, а PDF — подделать. NFT-сертификат хранит запись в Solana, которую может проверить любой.")}</p>
+            <div className="hero-actions">
+              <a className="button" href="#project">{t("Watch the video", "Смотреть видео")}</a>
+              <a className="text-link" href="#for-organizers">{t("For organizers ›", "Организаторам ›")}</a>
+            </div>
           </div>
-          <CertificateCard recipientName="Your Name" certificateNumber="—" issueDate="2026-12-14" program="Технологическое предпринимательство и стартапы" sample />
+          <div className="hero-card">
+            <CertificateCard recipientName="Your Name" certificateNumber="—" issueDate="2026-12-14" program="Технологическое предпринимательство и стартапы" sample />
+          </div>
         </section>
 
         <section>
