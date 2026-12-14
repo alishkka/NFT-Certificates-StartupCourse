@@ -1,14 +1,9 @@
-import { useEffect } from "react";
 import CertificateCard from "../app/certificate-card";
-import LangSwitch from "../app/lang-switch";
 import { useLang } from "../lib/i18n";
-import "./landing.css";
+import SiteShell from "./site-shell";
 
 export default function Landing({ onEnter }: { onEnter: () => void }) {
-  const { lang, t } = useLang();
-  useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
+  const { t } = useLang();
 
   const problems = [
     [t("Paper gets lost", "Бумага теряется"), t("A certificate on paper can be lost or damaged, and getting a copy takes time.", "Бумажный сертификат можно потерять или испортить, а на копию нужно время.")],
@@ -53,14 +48,7 @@ export default function Landing({ onEnter }: { onEnter: () => void }) {
   );
 
   return (
-    <div className="landing">
-      <header>
-        <img src="brand/logo-mark.png" alt="" />
-        <strong>NFT Certificates</strong>
-        <LangSwitch />
-      </header>
-
-      <main>
+    <SiteShell onEnter={onEnter}>
         <section className="hero">
           <div>
             <p className="eyebrow">KBTU Startup Incubator · startup-course.com</p>
@@ -95,6 +83,11 @@ export default function Landing({ onEnter }: { onEnter: () => void }) {
         <section>
           <p className="eyebrow">{t("Who it is for", "Для кого")}</p>
           {cards(audience)}
+          <p className="more-links">
+            <a href="#for-graduates">{t("For graduates →", "Выпускникам →")}</a>
+            <a href="#for-employers">{t("For employers →", "Работодателям →")}</a>
+            <a href="#for-organizers">{t("For organizers →", "Организаторам →")}</a>
+          </p>
         </section>
 
         <section>
@@ -108,13 +101,6 @@ export default function Landing({ onEnter }: { onEnter: () => void }) {
             ))}
           </div>
         </section>
-      </main>
-
-      <footer>
-        <span>{t("Educational MVP on Solana Devnet", "Учебный MVP в Solana Devnet")}</span>
-        {/* the hidden way into the product; "#app" in the address does the same */}
-        <button type="button" className="secret" aria-label={t("Open the product", "Открыть продукт")} onClick={onEnter}>✦</button>
-      </footer>
-    </div>
+    </SiteShell>
   );
 }
