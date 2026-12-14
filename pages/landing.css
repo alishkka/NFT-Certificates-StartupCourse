@@ -74,3 +74,4 @@
   .landing .contacts{grid-template-columns:1fr}
   .landing .map iframe{height:280px}
 }
+.landing img.avatar{width:96px;height:96px;object-fit:cover;background:var(--line)}

@@ -23,7 +23,7 @@ export function AboutPage() {
   const { t } = useLang();
   const team = [
     {
-      initials: "A",
+      photo: "team/alinur.jpg",
       name: "Alinur",
       role: t("Founder, developer and team captain", "Автор проекта, разработчик и капитан команды"),
       text: t("Built the certificate app, the Solana issuance flow, the public verifier and this site.", "Приложение, выпуск сертификатов в Solana, публичная проверка и этот сайт."),
@@ -45,7 +45,7 @@ export function AboutPage() {
         <div className="team">
           {team.map((member) => (
             <article key={member.name}>
-              <div className="avatar" aria-hidden="true">{member.initials}</div>
+              <img className="avatar" src={member.photo} alt="" />
               <h3>{member.name}</h3>
               <p className="role">{member.role}</p>
               <p>{member.text}</p>
