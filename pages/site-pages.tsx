@@ -25,16 +25,9 @@ export function AboutPage() {
     {
       initials: "A",
       name: "Alinur",
-      role: t("Founder and developer", "Автор проекта и разработчик"),
+      role: t("Founder, developer and team captain", "Автор проекта, разработчик и капитан команды"),
       text: t("Built the certificate app, the Solana issuance flow, the public verifier and this site.", "Приложение, выпуск сертификатов в Solana, публичная проверка и этот сайт."),
-      link: [GITHUB_URL, "GitHub @alishkka"],
-    },
-    {
-      initials: "K",
-      name: "@thenotoriouskentik",
-      role: t("Team captain", "Капитан команды"),
-      text: t("Leads the team and is the contact for partners and the jury.", "Ведёт команду, контакт для партнёров и жюри."),
-      link: [TELEGRAM_URL, "Telegram @thenotoriouskentik"],
+      links: [[TELEGRAM_URL, "Telegram @thenotoriouskentik"], [GITHUB_URL, "GitHub @alishkka"]],
     },
   ];
   return (
@@ -56,7 +49,9 @@ export function AboutPage() {
               <h3>{member.name}</h3>
               <p className="role">{member.role}</p>
               <p>{member.text}</p>
-              <a href={member.link[0]} target="_blank" rel="noreferrer">{member.link[1]}</a>
+              {member.links.map(([href, label]) => (
+                <a key={href} href={href} target="_blank" rel="noreferrer">{label}</a>
+              ))}
             </article>
           ))}
         </div>
