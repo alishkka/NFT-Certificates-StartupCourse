@@ -1,0 +1,28 @@
+.landing{width:min(1080px,100%);min-height:100vh;margin:0 auto;padding:0 24px;display:flex;flex-direction:column}
+.landing header{display:flex;align-items:center;gap:11px;height:72px}
+.landing header img{width:30px;height:auto}
+.landing header strong{font-size:17px;font-weight:650;color:var(--plum)}
+.landing main{flex:1;display:flex;flex-direction:column;gap:96px;padding:64px 0 96px}
+.landing h1,.landing h2,.landing p{margin:0}
+.landing h1{font-size:clamp(36px,5.4vw,60px);line-height:1.05;letter-spacing:-.035em;font-weight:700;color:var(--plum)}
+.landing h2{font-size:18px;font-weight:650;letter-spacing:-.01em;color:var(--plum)}
+.landing p{color:var(--muted)}
+.landing .eyebrow{margin-bottom:16px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ok)}
+.landing .lead{margin-top:20px;font-size:18px;line-height:1.55;max-width:44ch}
+.landing .hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.landing .hero>*{min-width:0}
+.landing .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.landing .features article{padding:24px;border-radius:16px;background:var(--soft);border-top:3px solid var(--teal)}
+.landing .features h2{margin-bottom:8px}
+.landing .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:0;padding:0;list-style:none;counter-reset:step}
+.landing .steps li{counter-increment:step;border-top:1px solid var(--line-strong);padding-top:20px}
+.landing .steps li::before{content:"0" counter(step);display:block;margin-bottom:12px;font-size:13px;font-weight:600;color:var(--ok)}
+.landing .steps h2{margin-bottom:8px}
+.landing footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:12px 0;font-size:13px;color:var(--muted)}
+.landing .secret{width:44px;height:44px;border:0;background:transparent;color:var(--line-strong);font-size:14px;transition:color .2s}
+.landing .secret:hover,.landing .secret:focus-visible{color:var(--plum)}
+@media (max-width:760px){
+  .landing main{gap:64px;padding:32px 0 64px}
+  .landing .hero,.landing .features,.landing .steps{grid-template-columns:1fr}
+  .landing .hero{gap:32px}
+}

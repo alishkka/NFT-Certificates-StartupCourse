@@ -32,11 +32,11 @@ The blockchain record alone does not establish a person's identity, course compl
 
 The judging deployment is **read-only**. Visitors can edit the preview and verify the existing NFT. Certificate issuance and management are administrator functions and are disabled in the public build. Visitors cannot mint, revoke or modify existing certificates.
 
-**Live application:** https://nft-certificates-startupcourse.vercel.app/
+**Live application:** https://nft-certificates-startupcourse.vercel.app/#app (the root address shows the landing page)
 
 ### Try it in one minute
 
-1. Open the public demo, then edit the recipient name, date or program.
+1. Open the [product page](https://nft-certificates-startupcourse.vercel.app/#app), then edit the recipient name, date or program.
 2. Check the live certificate preview.
 3. Scroll to **Existing certificates** and click **Verify** on certificate #3.
 4. Inspect its owner and collection, then open Solana Explorer.

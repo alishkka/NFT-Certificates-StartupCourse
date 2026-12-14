@@ -1,6 +1,6 @@
 # Judge guide
 
-Open the [public demo](https://nft-certificates-startupcourse.vercel.app/). It intentionally disables issuance and wallet actions.
+Open the [public demo](https://nft-certificates-startupcourse.vercel.app/#app). The root address shows the landing page; the `✦` button in its footer also opens the product. It intentionally disables issuance and wallet actions.
 
 1. Change the name and course in the form. Observe the preview.
 2. Confirm **DEMO: MINTING DISABLED** is disabled.
