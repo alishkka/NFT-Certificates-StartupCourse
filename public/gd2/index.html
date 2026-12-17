@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Game Design II: тестник</title>
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--tx:#1d1d1f;--mu:#6e6e73;--ac:#0071e3;--ok:#1a7f37;--no:#c62828;--ln:#d2d2d7}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1e;--tx:#f5f5f7;--mu:#98989d;--ac:#2997ff;--ok:#4cc86a;--no:#ff6b6b;--ln:#38383a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 -apple-system,system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:20px 14px 90px}h1{margin:8px 0}p.m{color:var(--mu)}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:12px 0;border:1px solid var(--ln)}
+button{font:inherit;border:0;border-radius:999px;padding:11px 18px;background:var(--ac);color:#fff;cursor:pointer;margin:4px 6px 4px 0}
+button.s{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+label{display:flex;gap:10px;padding:10px;border:1px solid var(--ln);border-radius:12px;margin:7px 0;cursor:pointer}
+label.ok{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}label.no{border-color:var(--no);box-shadow:inset 0 0 0 1px var(--no)}
+textarea{width:100%;min-height:120px;font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:10px}
+.ex{color:var(--mu);margin-top:8px;white-space:pre-line}.tag{font-size:13px;color:var(--mu)}
+</style></head><body><main><div id="app"></div></main>
+<script>
+// S: [question, correct, wrong1, wrong2, ...]  M: [question, [correct], [wrong]]  W: [task, model answer]
+const S=[
+["What is the correct order of the product hypothesis?","Audience → Need/Desire → Proposed value → Reason to return","Mechanics → Art → Story → Price","Genre → Platform → Budget → Release","Audience → Features → Marketing → Sales"],
+["How is the riskiest assumption chosen?","Impact × Uncertainty","Cost × Team size","Popularity × Novelty","Ease of prototyping"],
+["What makes an assumption especially risky?","It is important but uncertain","It is easy to prototype","Competitors already use it","It has low production cost"],
+["What does “product” mean in the course?","Designing an experience for specific people and learning whether they value it","Adding monetization to a game","Finishing production before feedback","Choosing the engine and platform"],
+["Which evidence best challenges a hypothesis?","Repeated target-player behavior","Team confidence","One developer’s preference","Time already spent"],
+["Target audience is most useful when described through:","motivation, behavior and context","age and nationality","genre preference only","a fictional biography"],
+["Bartle Taxonomy was originally created for:","MUDs","mobile puzzle games","gamification of work apps","console shooters"],
+["Which model groups motives into Achievement, Social and Immersion?","Yee","Bartle","Hexad","BrainHex"],
+["Which framework was developed for gamification?","Hexad","Quantic Foundry","Bartle","Yee"],
+["Quantic Foundry describes:","12 motivations in a continuous profile","4 fixed player types","7 neurobiological archetypes","6 gamification user types"],
+["Which is an entry barrier?","Required sessions feel too long","The player values mastery","The player enjoys exploration","The game has optional content"],
+["What should the secondary persona do?","Enjoy the same core promise without weakening it for the primary","Redefine the core loop","Duplicate the primary motivations","Prefer completely unrelated products"],
+["A co-op café game vs Overcooked is:","a direct competitor","an indirect competitor","an anti-reference","a wildcard"],
+["A film studied only for lighting and tension is:","a reference","a direct competitor","persona evidence","a positioning statement"],
+["An example you intentionally do not want to reproduce is:","an anti-reference","an indirect competitor","a wildcard","an anchor"],
+["Which SWOT element is internal?","Missing networking expertise","Genre saturation","Platform policy change","A new competitor announcement"],
+["One negative review is usually:","one observation to investigate","a completed research pattern","enough for a redesign","proof of a market threat"],
+["“First-person psychological horror” functions mainly as:","an anchor","a hook","a threat","a promise"],
+["Which is most clearly a hook?","The monster moves only when you blink","Six enemy types and three bosses","Atmospheric first-person exploration","A dark adventure with strong storytelling"],
+["Which is written as a player promise?","Every run should create a new tactical problem","The project has procedural generation","The game includes weapon classes","The team uses Unreal Engine 5"],
+["A useful USP should be:","valuable, visible, credible and fitting","expensive to reproduce","completely unprecedented","independent of the audience"],
+["What can normally be missing from an early prototype?","Final production art","A clear test question","Observable behavior","A decision criterion"],
+["Which is a strong prototype question?","Can players understand role switching quickly?","How can we improve everything?","How many features should the final game have?","What should the whole pipeline include?"],
+["Vertical slice mainly proves:","quality and production pipeline","one narrow question with greybox","that content is complete","market demand only"],
+["Beta is best described as:","content is present, focus on polish","early mechanic experiments","initial product hypothesis","first positioning draft"],
+["Alpha is best described as:","feature-complete or close, focus on integration and stability","a public marketing page","a disposable paper test","content-complete and released"],
+["If time, team and quality are constrained, what changes?","Scope","Audience","Motivation","Evidence"],
+["Which feature should move to Later?","An expensive system unrelated to the current proof","A mechanic needed to test the promise","A tutorial needed to understand the test","A feature exposing the main risk"],
+["A publisher advance is:","funding","monetization","distribution","pricing"],
+["Steam is mainly:","distribution","funding","a monetization model","a pricing tier"],
+["Regional pricing and discounts belong to:","pricing","funding","distribution","retention"],
+["Premium means:","the player pays once for access","the game is free with purchases","a recurring payment","revenue from ad views"],
+["Early Access requires:","an already playable product that provides real value","only concept art","a finished content-complete game","a publisher contract"],
+["F2P fits best when there is:","a large reachable audience, repeat engagement and scalable content","a short one-time story and no live ops","a two-person team with no analytics","a premium console-only release"],
+["An itch.io page with a cover but no accessible content:","is not guaranteed discovery indexing","is automatically indexed","is indexed if it has 10 tags","counts as a released build"],
+["A good one-liner is:","role + core activity + distinctive twist","the world lore","a full feature list","a claim that the game is unique"],
+["Recommended itch.io cover size:","630×500","1920×1080","512×512","1000×300"],
+["Minimum gameplay screenshots on a Steam page:","5","2","10","1"],
+["Community differs from audience because people:","repeatedly interact around the game","see one clip","are counted in impressions","follow a paid ad"],
+["12,000 views, 18 visits, 0 sign-ups. Investigate first:","the discovery-to-page step","the game’s core loop","the price","the sign-up database only"],
+["When is a “Play” CTA appropriate?","Only when a playable build is available","Always","When a storyboard exists","When the trailer is finished"],
+["First-contact package includes:","game, stage, evidence and a specific request","full design document and lore","projected lifetime sales","a request for any support"],
+["A concept-only team should share:","a one-pager, sketches or storyboard","a fake build link","a sales forecast","a finished trailer"],
+["“The hook is clear” is best tested by:","showing a draft page briefly, hiding it, asking what the player does","asking the team","counting followers","measuring file size"],
+["A metric that is unavailable should be recorded as:","N/A","0","the previous value","the competitor’s value"],
+["A success criterion should be set:","before observing results","after seeing results","by the publisher later","only if the test fails"],
+["A live pitch usually lasts:","3–5 minutes","20–30 minutes","30 seconds only","1 hour"],
+["For a grant provider, emphasise:","eligibility, programme goals, eligible costs and reporting","studio valuation and exit","player lore","follower count only"],
+["The closing request of a public presentation is:","play, wishlist or follow","a term sheet","a budget review","eligibility check"],
+["DAU/MAU measures:","stickiness","churn","payer conversion","wishlist conversion"],
+["Impressions per DAU helps monitor:","ad pressure on players","acquisition cost","refund risk","DLC demand"]
+];
+const M=[
+["Which are funding sources?",["Publisher advance","Grant","Crowdfunding"],["Steam","Premium price","DLC sales"]],
+["Which belong to a useful persona?",["Motivations","Entry barrier","Trigger to try"],["A long fictional biography","Favourite colour","Team budget"]],
+["A USP must be:",["Valuable","Visible","Credible"],["Completely unprecedented","Expensive","Independent of audience"]],
+["Which are external SWOT items?",["Crowded niche","Platform opening"],["Limited animation skills","Strong narrative writer","Scope pressure","Owned art assets"]],
+["Which are signs of community interaction?",["Players compare routes and return to discuss"],["Many one-time page visits","A broad paid campaign adds followers","A post with comments disabled","A trailer reaches unrelated accounts","Many views with no further interaction"]],
+["Which preserve the meaning of evidence?",["Set success criterion before the test","Record hints separately","Mark unavailable metrics N/A"],["Infer fun controls from concept art","Test teammates and call it demand","Count hinted tries as unaided"]],
+["Changed opening, time and community at once; sign-ups rose. Next steps?",["Report the changed conditions","Retest the opening with a consistent destination"],["Claim the new community is primary","Treat old unmeasured conversion as zero","Compare raw views only","Just post more often"]],
+["A publisher asks about production readiness. What helps?",["Separate existing work from planned","Connect support to a deliverable and costs"],["Use competitor sales as your forecast","Move the core action to an appendix","Replace current state with lore","Call staffing gaps confirmed skills"]],
+["Page visitors misunderstand the activity. Best revisions?",["Rewrite the one-liner around the core action","Show labelled proof of the interaction","Check tags and status match"],["Add broader tags","Change the background first","Move status below lore"]],
+["Two-person team plans F2P with recurring content. Checks?",["Can the team sustain economy and content cadence","Can retention and acquisition economics support it"],["Use premium competitor units as payer count","Free entry guarantees audience","Delay analytics until profit","Replace retention with ARPPU"]],
+["Exhibition without a build. Fitting actions?",["Prepare a one-pager and focused question","Check whether a showcase accepts concept stage"],["Call sketches a working build","Treat compliments as funding","Use attendance as expected users","Choose contacts after the event"]],
+["INCORRECT statements about pitching?",["Competitor sales can be your forecast without a model"],["A deck sent by email must be readable alone","A public showcase can focus on player experience","A labelled storyboard can explain a decision","A budget should separate covered costs and gap","A publisher pitch links scope, state, team and request"]],
+["Which are player motivation models?",["Quantic Foundry","BrainHex","Bartle"],["SWOT","ROAS","Vertical slice"]],
+["Before accepting support, check:",["Responsibilities","Rights and IP","Milestones and exit"],["The partner’s logo colour","Competitor follower counts","Your cover size"]]
+];
+const W=[
+["A four-person team targets friends seeking funny 15-minute co-op. The unfamiliar-role mechanic may frustrate; 8 levels are planned before testing. Write a hypothesis, a participant profile, the smallest test and one scope decision.","Friends who want short funny co-op will enjoy unfamiliar roles and replay voluntarily.\nParticipant: 2–4 friends who play co-op weekly.\nTest: one role-switch scenario (paper/greybox), observe frustration vs laughter and voluntary replay.\nScope: postpone 8 levels; fix role cues first."],
+["A concept-stage game goes to a player showcase and to a publisher. Give one shared element, one emphasis for each, and an honest way to show the experience without a build.","Shared: hook + core action.\nPlayers: fantasy, mood, follow/wishlist.\nPublisher: stage, plan, risks, budget.\nShow: clearly labelled storyboard or paper scenario."],
+["A community post got zero recorded sign-ups; the dashboard was down for two days. Report the evidence, give two explanations and one check.","Report zero RECORDED sign-ups; the two days are N/A.\n1) The post did not lead people to the page. 2) The form/tracking failed.\nCheck: test sign-up through the post link."],
+["Write a positioning statement for a delivery game with unstable magical cargo.","For players who enjoy relaxed flying but want meaningful route choices, Witch Express is a fantasy delivery game that delivers changing route decisions, unlike relaxed exploration games because unstable cargo changes the rules mid-flight."],
+["Explain MVP vs vertical slice vs demo.","MVP: smallest proof of core value.\nVertical slice: small polished part proving quality and pipeline.\nDemo: public, curated, creates external interest."],
+["Draft a first email to a showcase that accepts early concepts.","Hello, I’m ___ from team ___. We’re making a delivery game about risky magical cargo. Your showcase includes early concepts. Our one-pager shows the loop and two route sketches. Could we get 15 minutes of feedback? [link]"]
+];
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[r(0,a.length-1)],mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=r(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const f=x=>+x.toFixed(2);
+// случайные расчётные задачи
+function num(q,ans,bad,ex){const seen=new Set([ans]);const w=[];for(const b of bad)if(!seen.has(b)){seen.add(b);w.push(b)}return{t:'s',q,c:[ans],w,ex}}
+const G=[
+()=>{const n=r(8,30)*100,p=r(10,45),o=r(3,9)*100,d=n*p/100;return num(`A Day-0 cohort has ${n} users. On Day 7, ${d} cohort members and ${o} other users are active. D7 retention?`,p+'%',[f(d/(d+o)*100)+'%',f((d+o)/n*100)+'%',(100-p)+'%',f(o/n*100)+'%'],`${d} / ${n} × 100% = ${p}%. Other users are not in the cohort.`)},
+()=>{const u=r(2,9)*1000,c=r(2,8),p=u*c/100,arpp=r(10,30),rev=p*arpp,a=f(rev/u);return num(`MAU ${u}, ${p} unique payers, $${rev} revenue. Payer conversion; ARPU; ARPPU?`,`${c}%; $${a}; $${arpp}`,[`${c}%; $${arpp}; $${a}`,`${c+1}%; $${a}; $${arpp}`,`${c}%; $${f(rev/(u-p))}; $${arpp}`,`${c+1}%; $${arpp}; $${a}`],`${p}/${u}; ${rev}/${u}; ${rev}/${p}`)},
+()=>{const u=r(2,8)*1000,s=r(2,4),len=r(8,25),ses=u*s,t=ses*len;return num(`DAU ${u}, ${ses} sessions, ${t} minutes. Daily playtime per user; average session length?`,`${s*len} min; ${len} min`,[`${len} min; ${s*len} min`,`${s*len} min; ${s} min`,`${len} min; ${s} min`,`${s} min; ${len} min`],`${t}/${u} = ${s*len}; ${t}/${ses} = ${len}`)},
+()=>{const inst=r(4,20)*100,cpi=pick([1.5,2,2.5,3]),sp=inst*cpi,ro=pick([40,60,75,80,120]),rev=sp*ro/100;return num(`Spend $${sp}, ${inst} attributed installs, $${rev} D30 revenue. CPI and D30 ROAS?`,`$${cpi}; ${ro}%`,[`$${f(rev/inst)}; ${ro}%`,`$${cpi}; ${f(sp/rev*100)}%`,`$${f(cpi+0.5)}; ${ro}%`,`$${cpi}; ${ro+10}%`],`CPI = spend / installs; ROAS = revenue / spend × 100%`)},
+()=>{const imp=r(9,60)*10000,e=pick([2.5,3,3.5,4,5]),rev=f(imp*e/1000);return num(`Ad revenue $${rev} from ${imp} impressions. eCPM?`,`$${e}`,[`$${e/1000}`,`$${e/10}`,`$${e*10}`,`$${f(1000/e)}`],`${rev} / ${imp} × 1000`)},
+()=>{const n=r(8,40)*100,c=r(4,12),lost=n*c/100,nw=r(2,6)*50;return num(`${n} subscribers at start, ${lost} cancel, ${nw} join. Monthly churn?`,c+'%',[f(lost/(n-lost+nw)*100)+'%',f((lost-nw)/n*100)+'%',f(nw/n*100)+'%',(c+2)+'%',(c+3)+'%',(c*2)+'%'],`${lost}/${n}. Denominator is the starting base.`)},
+()=>{const u=r(6,30)*100,p=pick([10,15,20,25]),price=pick([15,18,20]),g=u*price,rf=pick([4,6,8]),x=u*rf/100;return num(`${u} paid copies (incl. refunded), $${g} gross, ${x} refunded. ASP and refund rate?`,`$${price}; ${rf}%`,[`$${f(g/(u-x))}; ${rf}%`,`$${price}; ${f(x/(u-x)*100)}%`,`$${f((g-x*price)/u)}; ${rf}%`,`$${f(g/(u-x))}; ${f(x/(u-x)*100)}%`],`ASP = gross/paid units; refund = refunded/paid units`)},
+()=>{const o=r(2,20)*1000,a=pick([12,15,18,30]),b=o*a/100,pr=pick([5,8,10]),rev=b*pr;return num(`${o} eligible owners, ${b} DLC buyers, DLC revenue $${rev}. Attach rate; add-on revenue per owner?`,`${a}%; $${f(rev/o)}`,[`${a}%; $${pr}`,`${f(o/b)}%; $${pr}`,`${a+5}%; $${f(rev/o)}`,`${a}%; $${f(rev/o*10)}`],`${b}/${o}; ${rev}/${o}`)},
+()=>{const imp=r(4,20)*10000,v=pick([2,2.5,4,5]),vis=imp*v/100,wr=pick([5,6,8,10]),w=vis*wr/100;return num(`${imp} impressions, ${vis} page visits, ${w} wishlists. Visit rate and wishlist rate?`,`${v}%; ${wr}%`,[`${wr}%; ${v}%`,`${v}%; ${f(w/imp*100)}%`,`${v*2}%; ${wr}%`,`${v}%; ${wr*2}%`],`visits/impressions; wishlists/visits`)}
+];
+const fixS=x=>({t:'s',q:x[0],c:[x[1]],w:x.slice(2)}),fixM=x=>({t:'m',q:x[0],c:x[1],w:x[2]}),fixW=x=>({t:'w',q:x[0],ex:x[1]});
+function variant(ns,nm,nw){const calc=Math.round(ns*.3);return[...mix([...mix(S).slice(0,ns-calc).map(fixS),...mix(G).slice(0,calc).map(g=>g())]),...mix(M).slice(0,nm).map(fixM),...mix(W).slice(0,nw).map(fixW)]}
+let Q=[],endless=false,done=0,sum=0;
+const app=document.getElementById('app');
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+function home(){app.replaceChildren(el('h1',{textContent:'Game Design II: тестник'}),el('p',{className:'m',textContent:`База: ${S.length} single, ${M.length} multiple, ${W.length} открытых и ${G.length} генераторов расчётов. Каждый запуск новый набор.`}),
+ el('button',{textContent:'Variant 0: 10 + 3 + 2',onclick:()=>start(variant(10,3,2))}),el('button',{textContent:'Финал: 20 + 10 + 5',onclick:()=>start(variant(20,10,5))}),
+ el('button',{className:'s',textContent:'Случайный вопрос без конца',onclick:()=>{endless=true;done=sum=0;next()}}),el('button',{className:'s',textContent:'Только расчёты',onclick:()=>start(Array.from({length:10},()=>pick(G)()))}))}
+function card(x,i){const c=el('div',{className:'card'}),tag={s:'Выбери один ответ',m:'Выбери все верные (1–3)',w:'Открытый вопрос'}[x.t];c.append(el('div',{className:'tag',textContent:(i?i+' · ':'')+tag}),el('b',{textContent:x.q}));
+ if(x.t==='w'){const a=el('div',{className:'ex',textContent:x.ex,hidden:true});c.append(el('textarea',{placeholder:'Твой ответ (на английском)'}),el('button',{className:'s',textContent:'Показать образец',onclick:()=>a.hidden=!a.hidden}),a);return{c}}
+ const opts=mix([...x.c,...x.w]).map(v=>{const inp=el('input',{type:x.t==='s'?'radio':'checkbox',name:'q'+i+x.q});return{v,inp,l:el('label',{},inp,el('span',{textContent:v}))}});c.append(...opts.map(o=>o.l));
+ const check=()=>{let C=0,Wn=0;const all=opts.length;for(const o of opts){o.inp.disabled=true;const good=x.c.includes(o.v);if(good)o.l.classList.add('ok');else if(o.inp.checked)o.l.classList.add('no');if(o.inp.checked)good?C++:Wn++}
+  const K=x.c.length,sc=x.t==='s'?C:(C+Wn===all?0:Math.max(0,C/K-Wn/(all-K)));if(x.ex)c.append(el('div',{className:'ex',textContent:x.ex}));return sc};
+ return{c,check}}
+function start(q){endless=false;Q=q;app.replaceChildren(el('button',{className:'s',textContent:'← Меню',onclick:home}));const cs=Q.map((x,i)=>card(x,i+1));app.append(...cs.map(o=>o.c));
+ const res=el('h2'),b=el('button',{textContent:'Проверить',onclick:()=>{b.disabled=true;let s=0,n=0;for(const o of cs)if(o.check){s+=o.check();n++}res.textContent=`Результат: ${f(s)} из ${n} (${Math.round(s/n*100)}%). Открытые сверь с образцом.`;res.scrollIntoView({behavior:'smooth'})}});
+ app.append(b,el('button',{className:'s',textContent:'Новый набор',onclick:()=>{const has=t=>Q.filter(x=>x.t===t).length;start(has('w')?variant(has('s'),has('m'),has('w')):Array.from({length:10},()=>pick(G)()));scrollTo(0,0)}}),res);scrollTo(0,0)}
+let bag=[];
+function next(){if(!bag.length)bag=mix([...S.map(x=>()=>fixS(x)),...M.map(x=>()=>fixM(x)),...G,...G]);const o=card(bag.pop()(),0),st=el('p',{className:'m',textContent:`Отвечено: ${done}, баллов: ${f(sum)}`});
+ const nx=el('button',{textContent:'Следующий',hidden:true,onclick:next}),b=el('button',{textContent:'Проверить',onclick:()=>{sum+=o.check();done++;b.hidden=true;nx.hidden=false;st.textContent=`Отвечено: ${done}, баллов: ${f(sum)}`}});
+ app.replaceChildren(el('button',{className:'s',textContent:'← Меню',onclick:home}),st,o.c,b,nx)}
+home();
+</script></body></html>
