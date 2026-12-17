@@ -1,0 +1,294 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Game Design II: конспект</title><style>
+:root{--bg:#f5f5f7;--card:#fff;--tx:#1d1d1f;--mu:#6e6e73;--ac:#0071e3;--ok:#1a7f37;--no:#c62828;--ln:#d2d2d7}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1e;--tx:#f5f5f7;--mu:#98989d;--ac:#2997ff;--ok:#4cc86a;--no:#ff6b6b;--ln:#38383a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 -apple-system,system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:20px 14px 90px}h1{margin:8px 0}p.m{color:var(--mu)}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:12px 0;border:1px solid var(--ln)}
+button{font:inherit;border:0;border-radius:999px;padding:11px 18px;background:var(--ac);color:#fff;cursor:pointer;margin:4px 6px 4px 0}
+button.s{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+label{display:flex;gap:10px;padding:10px;border:1px solid var(--ln);border-radius:12px;margin:7px 0;cursor:pointer}
+label.ok{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}label.no{border-color:var(--no);box-shadow:inset 0 0 0 1px var(--no)}
+textarea{width:100%;min-height:120px;font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:10px}
+.ex{color:var(--mu);margin-top:8px;white-space:pre-line}.tag{font-size:13px;color:var(--mu)}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid var(--ln);padding:6px 8px;text-align:left;vertical-align:top}a{color:var(--ac)}h2{margin-top:28px}</style></head><body><main><h1>Game Design II: конспект</h1>
+<p><a href="../">← Тестник</a></p>
+<p>Финал: 35 вопросов, 40 баллов: 20 single, 10 multiple, 5 открытых.</p>
+<h2>Как угадывать</h2>
+<ul>
+<li>Верный ответ осторожный: <em>observed in this window, hypothesis to retest, needs investigation</em>.</li>
+<li>Неверный завышает вывод: <em>proves, guarantees, caused, all, only</em>.</li>
+<li>Нет build: честно помеченные storyboard, sketches, mockup.</li>
+<li>Партнёр: принимает твою стадию и жанр; просьба одна и конкретная.</li>
+<li>Scope: только то, что проверяет главный риск.</li>
+<li>Multiple choice: верны 1–3 из 6, за лишнюю отметку штраф.</li>
+</ul>
+<h2>Формулы</h2>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Формула</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Daily Playtime</td>
+<td>total playtime / DAU</td>
+</tr>
+<tr>
+<td>Avg Session Length</td>
+<td>total playtime / sessions</td>
+</tr>
+<tr>
+<td>Sessions per DAU</td>
+<td>sessions / DAU</td>
+</tr>
+<tr>
+<td>Stickiness</td>
+<td>DAU / MAU × 100% (DAU не складывать в MAU)</td>
+</tr>
+<tr>
+<td>Dn Retention</td>
+<td>вернувшиеся из Day-0 когорты / когорта × 100%</td>
+</tr>
+<tr>
+<td>Churn</td>
+<td>ушедшие / стартовая база × 100%</td>
+</tr>
+<tr>
+<td>Subscribers end</td>
+<td>start − lost + new</td>
+</tr>
+<tr>
+<td>MRR</td>
+<td>subscribers × avg monthly price</td>
+</tr>
+<tr>
+<td>Gross revenue</td>
+<td>units × price</td>
+</tr>
+<tr>
+<td>ASP</td>
+<td>gross sales / paid units</td>
+</tr>
+<tr>
+<td>Refund Rate</td>
+<td>refunded / paid units × 100%</td>
+</tr>
+<tr>
+<td>Net paid units</td>
+<td>paid − refunded</td>
+</tr>
+<tr>
+<td>Net revenue</td>
+<td>gross − refunds − fees − taxes</td>
+</tr>
+<tr>
+<td>DLC Attach Rate</td>
+<td>DLC buyers / eligible owners × 100%</td>
+</tr>
+<tr>
+<td>Add-on revenue per owner</td>
+<td>DLC revenue / все eligible owners</td>
+</tr>
+<tr>
+<td>Payer Conversion</td>
+<td>payers / active users × 100%</td>
+</tr>
+<tr>
+<td>ARPU</td>
+<td>revenue / active users</td>
+</tr>
+<tr>
+<td>ARPPU</td>
+<td>revenue / payers</td>
+</tr>
+<tr>
+<td>RPD</td>
+<td>revenue / downloads</td>
+</tr>
+<tr>
+<td>CPI</td>
+<td>UA spend / attributed installs</td>
+</tr>
+<tr>
+<td>ROAS</td>
+<td>attributed revenue / UA spend × 100% (указать окно D7/D30)</td>
+</tr>
+<tr>
+<td>Observed cohort LTV</td>
+<td>cumulative revenue / все users когорты</td>
+</tr>
+<tr>
+<td>eCPM</td>
+<td>ad revenue / impressions × 1000</td>
+</tr>
+<tr>
+<td>Ad ARPDAU</td>
+<td>daily ad revenue / DAU</td>
+</tr>
+<tr>
+<td>Impressions per DAU</td>
+<td>daily impressions / DAU</td>
+</tr>
+<tr>
+<td>Visit rate</td>
+<td>page visits / impressions × 100%</td>
+</tr>
+<tr>
+<td>Wishlist rate</td>
+<td>wishlists / visits × 100%</td>
+</tr>
+<tr>
+<td>Wishlist conversion</td>
+<td>buyers из wishlist / wishlists × 100%</td>
+</tr>
+<tr>
+<td>Sales forecast</td>
+<td>wishlists × assumed rate (10–20%), не гарантия</td>
+</tr>
+</tbody>
+</table>
+<h2>Product hypothesis</h2>
+<ul>
+<li><strong>Audience → Need/Desire → Proposed Value → Reason to Return</strong> + riskiest assumption.</li>
+<li>Product не равен monetization: опыт для конкретных людей и проверка, ценят ли они его.</li>
+<li>Riskiest assumption: <strong>Impact × Uncertainty</strong>.</li>
+<li>Сильную гипотезу можно опровергнуть. «Everyone» не аудитория.</li>
+<li>Читать игру: hook, core activity, player fantasy, audience, return driver, lesson.</li>
+<li>Discovery: одна similar game и одна wildcard.</li>
+</ul>
+<h2>Audience и motivation</h2>
+<ul>
+<li>Demographics (слабо само по себе), behavior, play context, motivation.</li>
+<li><strong>Bartle:</strong> Explorer, Achiever, Socializer, Killer. Создано для MUD.</li>
+<li><strong>Yee:</strong> Achievement, Social, Immersion. Мотивы сосуществуют.</li>
+<li><strong>BrainHex:</strong> Seeker, Survivor, Daredevil, Mastermind, Conqueror, Socialiser, Achiever.</li>
+<li><strong>Hexad</strong> (gamification): Philanthropist, Socialiser, Free Spirit, Achiever, Player, Disruptor.</li>
+<li><strong>Quantic Foundry:</strong> 12 мотиваций: Action, Social, Mastery, Achievement, Immersion, Creativity.</li>
+<li><strong>GameRefinery:</strong> 12 drivers, 8 archetypes.</li>
+<li><strong>Persona:</strong> motivations, play context, preferred games, entry barrier, trigger to try, evidence.</li>
+<li>Primary определяет hook и core loop. Secondary поддерживаем, если не размывает ядро.</li>
+</ul>
+<h2>Market analysis</h2>
+<ul>
+<li><strong>Direct competitor:</strong> похожий игрок и promise, близкий жанр.</li>
+<li><strong>Indirect competitor:</strong> другой продукт, тот же use case, время, деньги.</li>
+<li><strong>Reference:</strong> изучаем ради решения задачи (может быть не игра). <strong>Anti-reference:</strong> чего не хотим.</li>
+<li><strong>Wildcard:</strong> неочевидный источник.</li>
+<li>Процесс: question, sample, одинаковые критерии, evidence, synthesis, decision. 8–12 записей.</li>
+<li><strong>SWOT:</strong> S и W внутренние, O и T внешние.</li>
+<li><em>Because we found <strong><em>, we will / will not / need to test </em></strong>.</em></li>
+</ul>
+<h2>Positioning, Hook, USP</h2>
+<ul>
+<li><strong>Description</strong> перечисляет. <strong>Positioning</strong>: для кого, категория, ценность, отличие. <strong>Slogan</strong> украшает.</li>
+<li><strong>Anchor:</strong> понимаю, что это. <strong>Hook:</strong> почему остановиться. <strong>USP:</strong> почему выбрать это.</li>
+<li><em>For [player], [game] is a [category] that delivers [value], unlike [comparison] because [difference].</em></li>
+<li><strong>USP:</strong> valuable, visible, credible, fits.</li>
+<li>3 promises: core experience, progression/variety, identity/tone.</li>
+<li>5 с: hook + category; 30 с: positioning + promises; 2 мин: evidence, risks.</li>
+</ul>
+<h2>MVP и scope</h2>
+<table>
+<thead>
+<tr>
+<th>Стадия</th>
+<th>Зачем</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prototype</td>
+<td>один узкий вопрос, риск</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>минимум, доказывающий core value</td>
+</tr>
+<tr>
+<td>Vertical slice</td>
+<td>качество и pipeline</td>
+</tr>
+<tr>
+<td>Alpha</td>
+<td>feature-complete, стабильность</td>
+</tr>
+<tr>
+<td>Beta</td>
+<td>content-complete, polish</td>
+</tr>
+<tr>
+<td>Demo</td>
+<td>публичный, внешний интерес</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><em>We need to learn whether <strong><em>, because if not, we will </em></strong>.</em></li>
+<li><strong>Must prove, Supports the test, Later, Cut.</strong></li>
+<li>Time, team, quality зажаты: режем <strong>scope</strong>.</li>
+<li>Сначала high validation и low cost.</li>
+</ul>
+<h2>Monetization и distribution</h2>
+<ul>
+<li><strong>Funding</strong> (self, publisher, grant, crowdfunding), <strong>Monetization</strong> (premium, F2P, DLC, ads, subscription), <strong>Distribution</strong> (Steam, itch.io, consoles, mobile, direct), <strong>Pricing</strong> (base, regional, discount, bundle, editions).</li>
+<li><strong>Early Access:</strong> играбельный продукт в разработке.</li>
+<li>Перед выбором: audience, platform, value promise, capability.</li>
+<li>F2P: большая аудитория, повторяемость, контент, live ops.</li>
+<li>Premium: законченный ценный опыт без live ops.</li>
+<li>2026: mobile downloads падают. Steam: 20,282 релиза в 2025, 608 набрали 1000 reviews (2.99%).</li>
+</ul>
+<h2>Store page</h2>
+<ul>
+<li>listing → cover + title → short description → screenshots/video → description → action.</li>
+<li>One-liner: <strong>[Role] + [Core activity] + [Distinctive twist]</strong>.</li>
+<li>Steam: минимум 5 screenshots. itch.io: 3–5, cover 630×500. До 10 tags.</li>
+<li>Индексация itch.io: нужен cover <strong>и</strong> скачиваемый, покупаемый или браузерный проект.</li>
+<li>Концепт-арт помечать.</li>
+</ul>
+<h2>Marketing и community</h2>
+<ul>
+<li>Discovery → Consideration → Participation → Return.</li>
+<li><strong>Audience</strong> видит контент. <strong>Community</strong> взаимодействует повторно.</li>
+<li>Канал: audience fit, format fit, permission, next action, team capacity.</li>
+<li>Play CTA только при играбельном билде.</li>
+<li>A/B: меняется одна вещь.</li>
+<li>Observed, Unknown, Possible explanation, Next check.</li>
+<li>Devlog: change, evidence, availability, invitation.</li>
+</ul>
+<h2>Partners и exhibitions</h2>
+<ul>
+<li>Publisher (деньги, релиз), Grant (milestone, eligibility, отчётность), Specialist, Exhibition.</li>
+<li>Partner fit: need, fit, requirements, ask.</li>
+<li>Concept: one-pager, storyboard. Page: ссылка, скриншоты. Prototype: build или capture.</li>
+<li>Первое письмо: game, stage, evidence, request + ссылка.</li>
+<li>Выставка: цель и one-pager; 30 с и один вопрос; материал и запись.</li>
+<li>После встречи: contact, feedback, commitment, follow-up.</li>
+<li>До поддержки: responsibilities, milestones, rights, exit.</li>
+</ul>
+<h2>Validation и playtesting</h2>
+<ul>
+<li>Hook: показать, спрятать, спросить, что делает игрок.</li>
+<li>Route choice: бумажный сценарий, игрок объясняет trade-off.</li>
+<li>Controls: задача в билде без подсказки; подсказки считать отдельно.</li>
+<li>Критерий успеха задаётся <strong>до</strong> теста. Недоступная метрика это N/A, не 0.</li>
+</ul>
+<h2>Pitch deck</h2>
+<ul>
+<li>3–5 минут. Public: fantasy, gameplay, platforms, одно действие.</li>
+<li>Publisher: audience, build, plan, budget, services. Investor: growth, use of investment. Grant: eligibility, costs, reporting.</li>
+<li>identity, hook, visual, context, gameplay, USP, audience, business model, scope, evidence, team, roadmap, budget, contact.</li>
+<li>Scope: exists now, planned, remaining, main risk.</li>
+<li>Evidence: period, sample, source, limitations.</li>
+<li>Request: amount, period, milestone. Отделять estimates, confirmed costs, contingency.</li>
+</ul>
+<h2>Шаблоны открытых ответов</h2>
+<ul>
+<li><strong>Hypothesis:</strong> For [audience] who want [need], [value]; they return because [reason]. Riskiest assumption: [...].</li>
+<li><strong>Test:</strong> We need to learn whether [...]. Participants: [...]. Task: [...]. Observe: [...]. Success: [set before]. If not, we will [...].</li>
+<li><strong>Calculation:</strong> формула → подстановка → результат с единицами.</li>
+<li><strong>Interpretation:</strong> Observed [...]. This does not prove [...]. Possible explanations: [...]. Next check: [...].</li>
+<li><strong>Budget:</strong> people × months × rate + external; contingency; total − available = gap.</li>
+<li><strong>Request:</strong> amount + milestone + completion check + next meeting.</li>
+</ul></main></body></html>
