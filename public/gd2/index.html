@@ -5,7 +5,7 @@
 :root{--bg:#f5f5f7;--card:#fff;--tx:#1d1d1f;--mu:#6e6e73;--ac:#0071e3;--ok:#1a7f37;--no:#c62828;--ln:#d2d2d7}
 @media(prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1e;--tx:#f5f5f7;--mu:#98989d;--ac:#2997ff;--ok:#4cc86a;--no:#ff6b6b;--ln:#38383a}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 -apple-system,system-ui,sans-serif}
-main{max-width:760px;margin:auto;padding:20px 14px 90px}h1{margin:8px 0}p.m{color:var(--mu)}
+#app{width:100%}main{width:100%;max-width:760px;margin:auto;padding:20px 14px 90px}h1{margin:8px 0}p.m{color:var(--mu)}
 .card{background:var(--card);border-radius:16px;padding:16px;margin:12px 0;border:1px solid var(--ln)}
 button{font:inherit;border:0;border-radius:999px;padding:11px 18px;background:var(--ac);color:#fff;cursor:pointer;margin:4px 6px 4px 0}
 button.s{background:transparent;color:var(--ac);border:1px solid var(--ac)}
@@ -13,6 +13,11 @@ label{display:flex;gap:10px;padding:10px;border:1px solid var(--ln);border-radiu
 label.ok{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}label.no{border-color:var(--no);box-shadow:inset 0 0 0 1px var(--no)}
 textarea{width:100%;min-height:120px;font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:10px}
 .ex{color:var(--mu);margin-top:8px;white-space:pre-line}.tag{font-size:13px;color:var(--mu)}
+body.full main{min-height:100dvh;display:flex;flex-direction:column;padding-bottom:0}body.full #app{flex:1;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center}.bar{height:4px;background:var(--ln);border-radius:4px;margin:8px 0}.bar i{display:block;height:100%;background:var(--ac);border-radius:4px}
+.body{flex:1;padding:8px 0}.body h2{font-size:21px;line-height:1.3}.body label{background:var(--card);padding:14px}
+.foot{position:sticky;bottom:0;background:var(--bg);padding:10px 0 max(14px,env(safe-area-inset-bottom))}button.main{width:100%;margin:0;padding:15px}button:disabled{opacity:.45}
+.fb{background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:14px;margin-top:14px}.fb.good{border-color:var(--ok)}.fb.bad{border-color:var(--no)}
 </style></head><body><main><div id="app"></div></main>
 <script>
 // S: [question, correct, wrong1, wrong2, ...]  M: [question, [correct], [wrong]]  W: [task, model answer]
@@ -93,6 +98,8 @@ const W=[
 ["Explain MVP vs vertical slice vs demo.","MVP: smallest proof of core value.\nVertical slice: small polished part proving quality and pipeline.\nDemo: public, curated, creates external interest."],
 ["Draft a first email to a showcase that accepts early concepts.","Hello, I’m ___ from team ___. We’re making a delivery game about risky magical cargo. Your showcase includes early concepts. Our one-pager shows the loop and two route sketches. Could we get 15 minutes of feedback? [link]"]
 ];
+const SE=["Гипотеза идёт от людей к их потребности, затем к ценности и причине вернуться.", "Сначала проверяют то, что сильнее всего влияет на проект и при этом наименее известно.", "Риск там, где ошибка дорого стоит, а доказательств нет.", "Продукт это опыт для конкретных людей плюс проверка, ценят ли они его. Монетизация лишь часть.", "Поведение целевых игроков, повторяющееся от человека к человеку, сильнее мнений и потраченного времени.", "Мотивация, поведение и контекст объясняют, почему и когда человек играет. Возраст сам по себе почти ничего не говорит.", "Бартл описывал игроков текстовых многопользовательских миров (MUD).", "Три компонента Ника Йи: Achievement, Social, Immersion.", "Hexad создан для геймификации: Philanthropist, Socialiser, Free Spirit, Achiever, Player, Disruptor.", "Quantic Foundry даёт непрерывный профиль из 12 мотиваций, а не жёсткие типы.", "Барьер входа мешает начать или продолжать играть, например слишком долгие обязательные сессии.", "Вторичная персона получает то же обещание и не размывает его для основной.", "Тот же тип игрока, жанр и обещание: прямой конкурент.", "Референс изучают ради решения конкретной задачи, это не обязательно игра.", "Anti-reference показывает, чего мы сознательно избегаем.", "Сильные и слабые стороны внутренние. Возможности и угрозы внешние.", "Один отзыв это сигнал для проверки, а не паттерн.", "Anchor помогает понять, что это за игра. Hook даёт причину остановиться.", "Hook это конкретный необычный поворот, который сразу вызывает интерес.", "Promise говорит, что получит игрок, а не какие технологии и фичи есть.", "USP должен быть ценным, заметным, правдоподобным и подходить игре.", "Раннему прототипу не нужен финальный арт, но нужны вопрос, поведение и критерий решения.", "Хороший вопрос прототипа узкий и проверяется по поведению.", "Vertical slice это маленький отполированный кусок, который показывает качество и pipeline.", "Beta: контент уже есть, идёт полировка и исправление.", "Alpha: функции в основном готовы, главное интеграция и стабильность.", "Если время, команда и качество зажаты, остаётся менять объём.", "Дорогая система, не связанная с текущей проверкой, подождёт.", "Аванс издателя оплачивает разработку, значит это funding.", "Steam это канал, через который игра доходит до игрока.", "Скидки и региональные цены это решения о цене.", "Premium: одна оплата за доступ.", "Early Access продаёт уже играбельный продукт с реальной ценностью.", "F2P держится на большой аудитории, возвращаемости и постоянном контенте.", "Без скачиваемого, покупаемого или браузерного проекта индексация itch.io не гарантируется.", "One-liner: роль, главное действие и отличительный поворот.", "Рекомендуемая обложка itch.io: 630×500.", "Steam требует минимум 5 скриншотов геймплея.", "Сообщество это повторяющееся взаимодействие, а не разовый просмотр.", "Просмотры есть, а визитов почти нет: сначала проверяют путь от поста до страницы.", "Кнопка Play без играбельного билда обманывает ожидания.", "Первое письмо короткое: игра, стадия, доказательства, конкретная просьба.", "На стадии концепта показывают честные материалы: one-pager, эскизы, storyboard.", "Короткий показ и вопрос «что делает игрок» проверяют, считывается ли hook.", "Отсутствие данных это не ноль, иначе вывод будет ложным.", "Критерий задают заранее, чтобы не подгонять его под результат.", "Обычно 3–5 минут.", "Грантодателю важны соответствие условиям, цели программы, допустимые расходы и отчётность.", "Публику просят об одном простом действии: играть, добавить в wishlist или подписаться.", "DAU/MAU показывает, какая часть месячной аудитории заходит ежедневно.", "Показы на пользователя отражают, насколько игрока нагружают рекламой."];
+const ME=["Funding это то, чем оплачивают разработку. Steam это дистрибуция, цена и DLC это монетизация и pricing.", "Персона описывает то, что влияет на решение играть. Выдуманная биография и бюджет команды не про это.", "USP не обязан быть совершенно беспрецедентным или дорогим.", "Внешнее: рынок и платформы. Навыки, объём работ и свои ассеты внутренние.", "Сообщество видно по повторному взаимодействию людей, а не по охвату.", "Доказательство сохраняет смысл, когда критерий задан заранее, подсказки учтены, а пропуски не заменены нулями.", "Изменено сразу три вещи, причину роста выделить нельзя: честно описать и перепроверить.", "Издателю нужно видеть, что уже есть, что запланировано и на что пойдут деньги.", "Нужно прояснить действие игрока, показать помеченное доказательство и не вводить в заблуждение тегами и статусом.", "F2P с контентом требует проверить силы команды и экономику удержания и привлечения.", "Без билда честно идти с one-pager и вопросом, заранее проверив, берут ли концепты.", "Неверно считать продажи конкурента своим прогнозом. Остальные утверждения верны.", "SWOT это анализ проекта и рынка, ROAS метрика рекламы, vertical slice стадия разработки.", "До подписи проверяют обязанности, права и этапы с условиями выхода."];
 const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[r(0,a.length-1)],mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=r(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
 const f=x=>+x.toFixed(2);
 // случайные расчётные задачи
@@ -108,26 +115,35 @@ const G=[
 ()=>{const o=r(2,20)*1000,a=pick([12,15,18,30]),b=o*a/100,pr=pick([5,8,10]),rev=b*pr;return num(`${o} eligible owners, ${b} DLC buyers, DLC revenue $${rev}. Attach rate; add-on revenue per owner?`,`${a}%; $${f(rev/o)}`,[`${a}%; $${pr}`,`${f(o/b)}%; $${pr}`,`${a+5}%; $${f(rev/o)}`,`${a}%; $${f(rev/o*10)}`],`${b}/${o}; ${rev}/${o}`)},
 ()=>{const imp=r(4,20)*10000,v=pick([2,2.5,4,5]),vis=imp*v/100,wr=pick([5,6,8,10]),w=vis*wr/100;return num(`${imp} impressions, ${vis} page visits, ${w} wishlists. Visit rate and wishlist rate?`,`${v}%; ${wr}%`,[`${wr}%; ${v}%`,`${v}%; ${f(w/imp*100)}%`,`${v*2}%; ${wr}%`,`${v}%; ${wr*2}%`],`visits/impressions; wishlists/visits`)}
 ];
-const fixS=x=>({t:'s',q:x[0],c:[x[1]],w:x.slice(2)}),fixM=x=>({t:'m',q:x[0],c:x[1],w:x[2]}),fixW=x=>({t:'w',q:x[0],ex:x[1]});
-function variant(ns,nm,nw){const calc=Math.round(ns*.3);return[...mix([...mix(S).slice(0,ns-calc).map(fixS),...mix(G).slice(0,calc).map(g=>g())]),...mix(M).slice(0,nm).map(fixM),...mix(W).slice(0,nw).map(fixW)]}
-let Q=[],endless=false,done=0,sum=0;
+const fixS=(x,i)=>({t:'s',q:x[0],c:[x[1]],w:x.slice(2),ex:SE[S.indexOf(x)]}),fixM=(x,i)=>({t:'m',q:x[0],c:x[1],w:x[2],ex:ME[M.indexOf(x)]}),fixW=x=>({t:'w',q:x[0],ex:x[1]});
+function variant(ns,nm,nw){const calc=Math.round(ns*.3);return[...mix([...mix(S).slice(0,ns-calc).map(x=>fixS(x)),...mix(G).slice(0,calc).map(g=>g())]),...mix(M).slice(0,nm).map(x=>fixM(x)),...mix(W).slice(0,nw).map(fixW)]}
+let Q=[],pos=0,sum=0,cnt=0,endless=false,bag=[],make=null;
 const app=document.getElementById('app');
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
-function home(){app.replaceChildren(el('h1',{textContent:'Game Design II: тестник'}),el('p',{},el('a',{href:'/gd2/notes/index.html',textContent:'Открыть конспект →',style:'color:var(--ac)'})),el('p',{},el('a',{href:'notes/',textContent:'Открыть конспект →',style:'color:var(--ac)'})),el('p',{className:'m',textContent:`База: ${S.length} single, ${M.length} multiple, ${W.length} открытых и ${G.length} генераторов расчётов. Каждый запуск новый набор.`}),
- el('button',{textContent:'Variant 0: 10 + 3 + 2',onclick:()=>start(variant(10,3,2))}),el('button',{textContent:'Финал: 20 + 10 + 5',onclick:()=>start(variant(20,10,5))}),
- el('button',{className:'s',textContent:'Случайный вопрос без конца',onclick:()=>{endless=true;done=sum=0;next()}}),el('button',{className:'s',textContent:'Только расчёты',onclick:()=>start(Array.from({length:10},()=>pick(G)()))}))}
-function card(x,i){const c=el('div',{className:'card'}),tag={s:'Выбери один ответ',m:'Выбери все верные (1–3)',w:'Открытый вопрос'}[x.t];c.append(el('div',{className:'tag',textContent:(i?i+' · ':'')+tag}),el('b',{textContent:x.q}));
- if(x.t==='w'){const a=el('div',{className:'ex',textContent:x.ex,hidden:true});c.append(el('textarea',{placeholder:'Твой ответ (на английском)'}),el('button',{className:'s',textContent:'Показать образец',onclick:()=>a.hidden=!a.hidden}),a);return{c}}
- const opts=mix([...x.c,...x.w]).map(v=>{const inp=el('input',{type:x.t==='s'?'radio':'checkbox',name:'q'+i+x.q});return{v,inp,l:el('label',{},inp,el('span',{textContent:v}))}});c.append(...opts.map(o=>o.l));
- const check=()=>{let C=0,Wn=0;const all=opts.length;for(const o of opts){o.inp.disabled=true;const good=x.c.includes(o.v);if(good)o.l.classList.add('ok');else if(o.inp.checked)o.l.classList.add('no');if(o.inp.checked)good?C++:Wn++}
-  const K=x.c.length,sc=x.t==='s'?C:(C+Wn===all?0:Math.max(0,C/K-Wn/(all-K)));if(x.ex)c.append(el('div',{className:'ex',textContent:x.ex}));return sc};
- return{c,check}}
-function start(q){endless=false;Q=q;app.replaceChildren(el('button',{className:'s',textContent:'← Меню',onclick:home}));const cs=Q.map((x,i)=>card(x,i+1));app.append(...cs.map(o=>o.c));
- const res=el('h2'),b=el('button',{textContent:'Проверить',onclick:()=>{b.disabled=true;let s=0,n=0;for(const o of cs)if(o.check){s+=o.check();n++}res.textContent=`Результат: ${f(s)} из ${n} (${Math.round(s/n*100)}%). Открытые сверь с образцом.`;res.scrollIntoView({behavior:'smooth'})}});
- app.append(b,el('button',{className:'s',textContent:'Новый набор',onclick:()=>{const has=t=>Q.filter(x=>x.t===t).length;start(has('w')?variant(has('s'),has('m'),has('w')):Array.from({length:10},()=>pick(G)()));scrollTo(0,0)}}),res);scrollTo(0,0)}
-let bag=[];
-function next(){if(!bag.length)bag=mix([...S.map(x=>()=>fixS(x)),...M.map(x=>()=>fixM(x)),...G,...G]);const o=card(bag.pop()(),0),st=el('p',{className:'m',textContent:`Отвечено: ${done}, баллов: ${f(sum)}`});
- const nx=el('button',{textContent:'Следующий',hidden:true,onclick:next}),b=el('button',{textContent:'Проверить',onclick:()=>{sum+=o.check();done++;b.hidden=true;nx.hidden=false;st.textContent=`Отвечено: ${done}, баллов: ${f(sum)}`}});
- app.replaceChildren(el('button',{className:'s',textContent:'← Меню',onclick:home}),st,o.c,b,nx)}
+function home(){document.body.classList.remove('full');app.replaceChildren(el('h1',{textContent:'Game Design II: тестник'}),el('p',{},el('a',{href:'/gd2/notes/index.html',textContent:'Открыть конспект →',style:'color:var(--ac)'})),el('p',{className:'m',textContent:`База: ${S.length} single, ${M.length} multiple, ${W.length} открытых и ${G.length} генераторов расчётов. Один вопрос на экран.`}),
+ el('button',{textContent:'Variant 0: 10 + 3 + 2',onclick:()=>start(()=>variant(10,3,2))}),el('button',{textContent:'Финал: 20 + 10 + 5',onclick:()=>start(()=>variant(20,10,5))}),
+ el('button',{className:'s',textContent:'Без конца',onclick:()=>start(null)}),el('button',{className:'s',textContent:'Только расчёты',onclick:()=>start(()=>Array.from({length:10},()=>pick(G)()))}))}
+function start(m){make=m;endless=!m;Q=m?m():[];pos=sum=cnt=0;show()}
+function refill(){bag=mix([...S.map((x,i)=>()=>fixS(x,i)),...M.map((x,i)=>()=>fixM(x,i)),...G,...G])}
+function show(){if(endless){if(!bag.length)refill();Q[pos]=bag.pop()()}
+ if(pos>=Q.length)return finish();
+ const x=Q[pos];document.body.classList.add('full');
+ const top=el('div',{className:'top'},el('button',{className:'s',textContent:'← Меню',onclick:home}),el('span',{className:'tag',textContent:(endless?`Вопрос ${pos+1}`:`${pos+1} / ${Q.length}`)+` · баллы: ${f(sum)}`}));
+ const bar=el('div',{className:'bar'},el('i'));bar.firstChild.style.width=(endless?100:(pos+1)/Q.length*100)+'%';
+ const body=el('div',{className:'body'},el('div',{className:'tag',textContent:{s:'Выбери один ответ',m:'Выбери все верные (1–3)',w:'Открытый вопрос'}[x.t]}),el('h2',{textContent:x.q}));
+ const nx=()=>el('button',{className:'main',textContent:!endless&&pos+1===Q.length?'Результат →':'Дальше →',onclick:()=>{pos++;show()}});
+ const foot=el('div',{className:'foot'});
+ if(x.t==='w'){const t=el('textarea',{placeholder:'Твой ответ (на английском)'});const b=el('button',{className:'main',textContent:'Показать образец',onclick:()=>{body.append(el('div',{className:'fb'},el('b',{textContent:'Образец ответа'}),el('div',{className:'ex',textContent:x.ex})));b.replaceWith(nx())}});body.append(t);foot.append(b)}
+ else{const b=el('button',{className:'main',textContent:'Ответить',disabled:true});
+  const opts=mix([...x.c,...x.w]).map(v=>{const inp=el('input',{type:x.t==='s'?'radio':'checkbox',name:'q',onchange:()=>b.disabled=!opts.some(o=>o.inp.checked)});return{v,inp,l:el('label',{},inp,el('span',{textContent:v}))}});
+  body.append(...opts.map(o=>o.l));
+  b.onclick=()=>{let C=0,Wn=0;const all=opts.length;for(const o of opts){o.inp.disabled=true;const good=x.c.includes(o.v);if(good)o.l.classList.add('ok');else if(o.inp.checked)o.l.classList.add('no');if(o.inp.checked)good?C++:Wn++}
+   const K=x.c.length,sc=x.t==='s'?C:(C+Wn===all?0:Math.max(0,C/K-Wn/(all-K)));sum+=sc;cnt++;
+   const head=sc===1?'✅ Верно':sc>0?`Частично верно: ${f(sc)} балла`:'❌ Неверно';
+   const fb=el('div',{className:'fb '+(sc===1?'good':'bad')},el('b',{textContent:head}),el('div',{textContent:'Правильный ответ: '+x.c.join('; ')}),el('div',{className:'ex',textContent:x.ex}));
+   body.append(fb);b.replaceWith(nx());top.lastChild.textContent=(endless?`Вопрос ${pos+1}`:`${pos+1} / ${Q.length}`)+` · баллы: ${f(sum)}`;fb.scrollIntoView({behavior:'smooth',block:'nearest'})};
+  foot.append(b)}
+ app.replaceChildren(top,bar,body,foot);scrollTo(0,0)}
+function finish(){document.body.classList.remove('full');app.replaceChildren(el('h1',{textContent:'Результат'}),el('h2',{textContent:cnt?`${f(sum)} из ${cnt} (${Math.round(sum/cnt*100)}%)`:'Без оценки'}),el('p',{className:'m',textContent:'Открытые вопросы в баллы не входят, сверяй с образцом.'}),el('button',{textContent:'Новый набор',onclick:()=>start(make)}),el('button',{className:'s',textContent:'← Меню',onclick:home}))}
 home();
 </script></body></html>
