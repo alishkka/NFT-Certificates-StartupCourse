@@ -19,7 +19,7 @@ function mp(code=''){mpClose();
   room,el('button',{textContent:'Войти',onclick:()=>{const n=need(),c=room.value.trim().toUpperCase();if(n&&c)mpJoin(n,c)}}),el('p',{},mpMenu()))}
 
 function mpHost(myName,tries=0){
- const code=Array.from({length:5},()=>pick([...'ABCDEFGHJKMNPQRSTUVWXYZ23456789'])).join('');
+ const code='ABC'[tries]+Array.from({length:4},()=>pick([...'ABCDEFGHJKMNPQRSTUVWXYZ23456789'])).join('');
  const players=new Map([[myName,{score:0,time:0,conn:null}]]);
  let qs=[],i=-1,answers=new Map(),shown=0,state=null;
  const online=()=>[...players].filter(([n,p])=>n===myName||p.conn);
@@ -39,7 +39,7 @@ function mpHost(myName,tries=0){
  const peer=mpPeer=new Peer(PFX+code);
  peer.on('open',()=>{if(!state)lobby()});
  peer.on('disconnected',()=>{if(!peer.destroyed)peer.reconnect()});
- peer.on('error',e=>{if(e.type==='unavailable-id'&&tries<3){mpClose();mpHost(myName,tries+1)}else if(!state)mpFail('Не удалось создать комнату ('+e.type+'). Проверь интернет и попробуй ещё раз.')});
+ peer.on('error',e=>{if(!state&&tries<2){mpClose();mpHost(myName,tries+1)}else if(!state)mpFail('Не удалось создать комнату ('+e.type+'). Проверь интернет и попробуй ещё раз.')});
  peer.on('connection',conn=>{let me=null;
   conn.on('data',m=>{if(!m)return;
    if(m.t==='join'){const name=String(m.name||'').trim().slice(0,16);let p=players.get(name);
