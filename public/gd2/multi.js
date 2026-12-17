@@ -1,4 +1,4 @@
-// Мультиплеер: хост держит комнату и считает очки, остальные подключаются к нему по WebRTC (PeerJS).
+// Мультиплеер: хост держит комнату и считает очки, остальные подключаются к нему через брокер сообщений (transport.js).
 const PFX='gd2quiz-';
 let mpPeer=null,mpHist=[],mpOnMsg=null;
 // постоянный id устройства: после перезагрузки вкладки можно вернуться под тем же именем
@@ -36,7 +36,7 @@ function mpHost(myName,tries=0){
  const answer=(name,m)=>{if(state.t!=='q'||m.i!==i||answers.has(name)||!Array.isArray(m.mine))return;const mine=[...new Set(m.mine)].filter(v=>qs[i].order.includes(v));if(!mine.length)return;answers.set(name,{mine,ms:Date.now()-shown});count()};
  const host={start(set){qs=set().filter(x=>x.t!=='w').map(x=>({...x,order:x.all||mix([...x.c,...x.w])}));for(const[,p]of players){p.score=0;p.time=0}i=-1;next()},next,reveal,lobby,answer:m=>answer(myName,m)};
  mpScreen(el('p',{textContent:'Создаю комнату…'}),mpMenu());
- const peer=mpPeer=new Peer(PFX+code,window.PEER_OPTS);
+ const peer=mpPeer=new Peer(PFX+code);
  peer.on('open',()=>{if(!state)lobby()});
  peer.on('disconnected',()=>{if(!peer.destroyed)peer.reconnect()});
  peer.on('error',e=>{if(e.type==='unavailable-id'&&tries<3){mpClose();mpHost(myName,tries+1)}else if(!state)mpFail('Не удалось создать комнату ('+e.type+'). Проверь интернет и попробуй ещё раз.')});
@@ -51,7 +51,7 @@ function mpHost(myName,tries=0){
 
 function mpJoin(myName,code){
  mpScreen(el('p',{textContent:'Подключаюсь к комнате '+code+'…'}),mpMenu());
- const peer=mpPeer=new Peer(window.PEER_OPTS);let joined=false;
+ const peer=mpPeer=new Peer();let joined=false;
  const slow=setTimeout(()=>{if(mpPeer===peer&&!joined)mpFail('Не получилось подключиться. Проверь код, и что хост не закрыл вкладку.')},15000);
  peer.on('error',e=>{if(mpPeer===peer&&!joined){clearTimeout(slow);mpFail(e.type==='peer-unavailable'?'Комнаты '+code+' нет.':'Ошибка подключения ('+e.type+').')}});
  peer.on('open',()=>{const conn=peer.connect(PFX+code,{reliable:true});
