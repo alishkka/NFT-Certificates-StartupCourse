@@ -21,6 +21,8 @@ body.full main{min-height:100dvh;display:flex;flex-direction:column;padding-bott
 .stats{display:flex;gap:8px;margin:12px 0}.st{flex:1;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px;text-align:center}.st b{display:block;font-size:28px}.st.good b{color:var(--ok)}.st.bad b{color:var(--no)}
 label.ok{background:color-mix(in srgb,var(--ok) 16%,var(--card))!important}label.no{background:color-mix(in srgb,var(--no) 16%,var(--card))!important}
 .foot{display:flex;gap:8px}button.nav{margin:0;background:var(--card)}.act{flex:1}.fb{scroll-margin-bottom:100px}
+.in{display:block;width:100%;font:inherit;padding:13px;margin:8px 0;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--tx)}
+.row{display:flex;justify-content:space-between;padding:11px 14px;margin:6px 0;background:var(--card);border:1px solid var(--ln);border-radius:12px}.row.me{border-color:var(--ac);border-width:2px}
 </style></head><body><main><div id="app"></div></main>
 <script>
 // S: [question, correct, wrong1, wrong2, ...]  M: [question, [correct], [wrong]]  W: [task, model answer]
@@ -128,6 +130,7 @@ const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.ap
 const ABC='ABCDEF',label=(x,v)=>x.all?ABC[x.all.indexOf(v)]+'. '+v:v;
 const answered=()=>Q.filter(x=>x.res),total=()=>answered().reduce((a,x)=>a+x.res.sc,0);
 function home(){document.body.classList.remove('full');app.replaceChildren(el('h1',{textContent:'Game Design II: тестник'}),el('p',{},el('a',{href:'/gd2/notes/index.html',textContent:'Открыть конспект →',style:'color:var(--ac)'})),
+ el('button',{textContent:'👥 Мультиплеер',onclick:()=>mp()}),
  el('button',{textContent:'Variant 0 (оригинал, 15 вопросов)',onclick:()=>start(()=>V0.map(x=>({...x})))}),el('p',{className:'m',textContent:`Дополнительно, случайные вопросы из базы (${S.length} single, ${M.length} multiple, ${W.length} открытых, расчёты). Single: 5 вариантов, multiple: 6.`}),
  el('button',{className:'s',textContent:'Как Variant 0: 10 + 3 + 2',onclick:()=>start(()=>variant(10,3,2))}),el('button',{className:'s',textContent:'Финал: 20 + 10 + 5',onclick:()=>start(()=>variant(20,10,5))}),
  el('button',{className:'s',textContent:'Без конца',onclick:()=>start(null)}),el('button',{className:'s',textContent:'Только расчёты',onclick:()=>start(()=>Array.from({length:10},()=>pick(G)()))}))}
@@ -173,4 +176,5 @@ function finish(){document.body.classList.remove('full');
   list,el('p',{className:'m',textContent:'Открытые вопросы в баллы не входят. Нажми на вопрос, чтобы открыть его.'}),
   el('button',{textContent:'Заново',onclick:()=>start(make)}),el('button',{className:'s',textContent:'← Меню',onclick:home}));scrollTo(0,0)}
 home();
-</script></body></html>
+</script>
+<script src="/gd2/peerjs.min.js"></script><script src="/gd2/multi.js"></script></body></html>
