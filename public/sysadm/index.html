@@ -13,6 +13,7 @@ code{background:var(--bg);border:1px solid var(--line);border-radius:5px;padding
 label{display:flex;gap:10px;padding:7px 8px;border-radius:8px;cursor:pointer}label.ok{background:var(--ok)}label.bad{background:var(--bad)}
 .mut{color:var(--mut);font-size:14px}.why{margin:8px 0 0;font-size:14px}.q b,.pre{white-space:pre-wrap}#start button{margin:0 6px 8px 0}
 #bar{position:sticky;top:0;background:var(--bg);padding:8px 0;display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:12px 0}.map button{padding:6px 0;border-radius:8px}.map .good{background:var(--ok)}.map .miss{background:var(--bad)}details .pre{margin:8px 0}
 [hidden]{display:none!important}
 </style></head><body><main>
 <h1>System Administration 1: финал</h1>
@@ -136,14 +137,14 @@ function card(q,num,shuffle){
  q.box=d;return d}
 function grade(q){
  const sel=q.inputs.filter(x=>x.checked).map(x=>x.value),ok=sel.length===q.r.length&&sel.every(v=>q.r.includes(v));
- q.inputs.forEach(x=>{x.disabled=true;if(q.r.includes(x.value))x.parentNode.className='ok';else if(x.checked)x.parentNode.className='bad'});
+ q.sel=sel;q.ok=ok;q.inputs.forEach(x=>{x.disabled=true;if(q.r.includes(x.value))x.parentNode.className='ok';else if(x.checked)x.parentNode.className='bad'});
  q.box.append(el('p',(ok?'✅ ':'❌ ')+q.y,'why'));return ok}
 function open_(){clearInterval(timer);done=false;$('list').textContent='';$('start').hidden=true;$('bar').hidden=false;$('score').textContent='';$('time').textContent='';window.scrollTo(0,0)}
 let idx=0,right=0;
 function start(m){
- mode=m;open_();const v=D.V;let c;
+ mode=m;open_();D.V.qs.forEach(q=>{q.sel=null;q.ok=false});const v=D.V;let c;
  if(m==='v0'){qs=v.qs;c=v.case}else{qs=ticket();c=qs.c}
- qs.c_=c;idx=right=0;show();
+ qs.forEach(q=>{q.sel=null;q.ok=false});qs.c_=c;idx=right=0;show();
  const end=Date.now()+100*60000;
  const tick=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));$('time').textContent='⏱ '+(s/60|0)+':'+String(s%60).padStart(2,'0');if(!s)finish()};
  tick();timer=setInterval(tick,1000)}
@@ -160,7 +161,21 @@ function show(){
  window.scrollTo(0,0)}
 function finish(){
  clearInterval(timer);done=true;$('next').hidden=false;$('next').textContent='Пройти ещё';idx=qs.length;
- $('list').textContent='';$('list').append(el('h2','Результат: '+right+' из '+qs.length));$('score').textContent=right+' / '+qs.length}
+ $('score').textContent=right+' / '+qs.length;stats();window.scrollTo(0,0)}
+function stats(){
+ const L=$('list'),skip=qs.filter(q=>!q.sel).length;L.textContent='';
+ L.append(el('h2','Результат: '+right+' из '+qs.length+' ('+Math.round(right/qs.length*100)+'%)'));
+ [['A',0,10],['B',10,30],['C',30,40]].forEach(([n,a,b])=>L.append(el('div','Part '+n+': '+qs.slice(a,b).filter(q=>q.ok).length+' из '+(b-a))));
+ L.append(el('p','Верно: '+right+' · Неверно: '+(qs.length-right-skip)+' · Без ответа: '+skip,'mut'));
+ const map=el('div',null,'map'),items=[],only=el('button','Только ошибки');L.append(map,only);
+ qs.forEach((q,i)=>{
+  const d=el('details',null,q.ok?'good':'miss');d.append(el('summary',(q.ok?'✅ ':q.sel?'❌ ':'⏭ ')+(i+1)+'. '+q.q));
+  if(i>=30)d.append(el('p',qs.c_,'pre mut'));
+  d.append(el('div','Твой ответ: '+(q.sel?q.sel.join('; '):'нет'),'pre'),el('div','Правильный: '+q.r.join('; '),'pre'),el('p',q.y,'why'));
+  const b=el('button',i+1,q.ok?'good':'miss');b.onclick=()=>{d.hidden=false;d.open=true;d.scrollIntoView({block:'center'})};
+  map.append(b);items.push(d)});
+ let on=false;only.onclick=()=>{on=!on;only.className=on?'on':'';items.forEach(d=>d.hidden=on&&d.className==='good')};
+ L.append(...items)}
 let mode,used={A:[],B:[],C:[],n:0};
 const KEY='sysadm-used';
 try{used=Object.assign(used,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
